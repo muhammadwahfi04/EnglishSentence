@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BelajarYuk! — English Learning</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #FFD93D;
+    --green: #6BCB77;
+    --red: #FF6B6B;
+    --blue: #4D96FF;
+    --purple: #845EC2;
+    --orange: #FF9A3C;
+    --bg: #FFFEF5;
+    --card-radius: 16px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    background-image:
+      radial-gradient(circle at 10% 20%, #FFD93D22 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, #6BCB7722 0%, transparent 40%),
+      radial-gradient(circle at 50% 50%, #4D96FF11 0%, transparent 60%);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: white;
+    border-bottom: 3px solid #111;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 4px 4px 0 #111;
+  }
+  .logo {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.6rem;
+    color: #111;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .logo-badge {
+    background: var(--yellow);
+    border: 2px solid #111;
+    border-radius: 8px;
+    padding: 2px 10px;
+    font-size: 1.1rem;
+    box-shadow: 2px 2px 0 #111;
+  }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .header-tag {
+    background: var(--green);
+    border: 2px solid #111;
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    box-shadow: 2px 2px 0 #111;
+  }
+  .tab-nav {
+    display: flex;
+    gap: 4px;
+    background: #f0f0f0;
+    border: 2px solid #111;
+    border-radius: 10px;
+    padding: 3px;
+    box-shadow: 2px 2px 0 #111;
+  }
+  .tab-btn {
+    background: transparent;
+    border: none;
+    border-radius: 7px;
+    padding: 5px 14px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+    color: #555;
+    transition: background 0.15s, color 0.15s;
+  }
+  .tab-btn.active {
+    background: white;
+    color: #111;
+    border: 1.5px solid #111;
+    box-shadow: 1px 1px 0 #111;
+  }
+
+  /* PAGES */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* HERO */
+  .hero {
+    max-width: 900px;
+    margin: 3rem auto 0;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+  .hero-text h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 3rem;
+    line-height: 1.1;
+    color: #111;
+  }
+  .hero-text h1 span.hi { color: var(--red); }
+  .hero-text h1 span.world { color: var(--blue); font-style: italic; }
+  .hero-text p {
+    margin-top: 0.75rem;
+    font-size: 1rem;
+    color: #444;
+    max-width: 380px;
+    line-height: 1.6;
+  }
+  .hero-badges {
+    display: flex;
+    gap: 8px;
+    margin-top: 1.2rem;
+    flex-wrap: wrap;
+  }
+  .badge {
+    border: 2px solid #111;
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    box-shadow: 2px 2px 0 #111;
+  }
+  .badge.y { background: var(--yellow); }
+  .badge.g { background: var(--green); }
+  .badge.b { background: var(--blue); color: white; }
+  .badge.p { background: var(--purple); color: white; }
+  .hero-frog {
+    font-size: 7rem;
+    line-height: 1;
+    user-select: none;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  /* SECTION */
+  .section-wrap {
+    max-width: 900px;
+    margin: 2.5rem auto;
+    padding: 0 1.5rem;
+  }
+  .section-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.5rem;
+    color: #111;
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 3px;
+    background: #111;
+    border-radius: 2px;
+  }
+
+  /* SENTENCE CARD */
+  .sentence-card, .challenge-card, .saved-wrap, .import-hero, .format-card {
+    background: white;
+    border: 2.5px solid #111;
+    border-radius: var(--card-radius);
+    box-shadow: 4px 4px 0 #111;
+    overflow: hidden;
+  }
+  .sentence-card {
+    margin-bottom: 1rem;
+    transition: box-shadow 0.15s, transform 0.15s;
+  }
+  .sentence-card:hover {
+    box-shadow: 6px 6px 0 #111;
+    transform: translateY(-2px);
+  }
+  .sentence-header {
+    display: flex;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .sentence-num {
+    min-width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fredoka One', cursive;
+    font-size: 0.95rem;
+    box-shadow: 2px 2px 0 #111;
+    flex-shrink: 0;
+  }
+  .sentence-text {
+    flex: 1;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #111;
+    line-height: 1.4;
+  }
+  .sentence-translation {
+    font-size: 0.88rem;
+    color: #666;
+    font-weight: 400;
+    margin-top: 2px;
+    font-style: italic;
+  }
+  .toggle-btn, .btn {
+    border: 2px solid #111;
+    border-radius: 10px;
+    padding: 8px 18px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 #111;
+    transition: box-shadow 0.1s, transform 0.1s;
+  }
+  .toggle-btn {
+    background: var(--yellow);
+    border-radius: 8px;
+    padding: 5px 14px;
+    font-size: 0.82rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .toggle-btn:hover { background: #ffc107; }
+  .toggle-btn:active, .btn:active {
+    box-shadow: 1px 1px 0 #111;
+    transform: translate(1px,1px);
+  }
+
+  /* PARTS GRID */
+  .parts-grid {
+    display: none;
+    padding: 0 1.25rem 1.25rem;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+  }
+  .parts-grid.show { display: grid; }
+
+  /* FLIP CARD */
+  .flip-wrap {
+    perspective: 800px;
+    height: 130px;
+    cursor: pointer;
+  }
+  .flip-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.45s cubic-bezier(0.4,0,0.2,1);
+    border-radius: 12px;
+  }
+  .flip-wrap.flipped .flip-inner { transform: rotateY(180deg); }
+  .flip-front, .flip-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border: 2px solid #111;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    text-align: center;
+  }
+  .flip-front {
+    background: white;
+    box-shadow: 3px 3px 0 #111;
+  }
+  .flip-back {
+    transform: rotateY(180deg);
+    box-shadow: 3px 3px 0 #111;
+  }
+  .flip-label {
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.55;
+    margin-bottom: 4px;
+  }
+  .flip-eng {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #111;
+    line-height: 1.3;
+  }
+  .flip-id {
+    font-size: 0.92rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .flip-tap {
+    font-size: 0.65rem;
+    color: #999;
+    margin-top: 6px;
+    font-weight: 600;
+  }
+  .flip-tap-back {
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.6);
+    margin-top: 6px;
+    font-weight: 600;
+  }
+
+  /* PROGRESS */
+  .progress-bar-wrap {
+    background: #eee;
+    border: 2px solid #111;
+    border-radius: 20px;
+    height: 18px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    box-shadow: 2px 2px 0 #111;
+  }
+  .progress-bar {
+    height: 100%;
+    background: repeating-linear-gradient(45deg, var(--green), var(--green) 10px, #5ab566 10px, #5ab566 20px);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+  }
+  .progress-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #555;
+    margin-bottom: 0.4rem;
+  }
+
+  /* EMPTY STATE */
+  .empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: #999;
+  }
+  .empty-state .big-emoji { font-size: 5rem; margin-bottom: 1rem; }
+  .empty-state h2 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.8rem;
+    color: #555;
+    margin-bottom: 0.5rem;
+  }
+  .empty-state p { font-size: 1rem; color: #888; }
+  .empty-cta {
+    display: inline-block;
+    margin-top: 1.5rem;
+    background: var(--yellow);
+    border: 2.5px solid #111;
+    border-radius: 12px;
+    padding: 10px 24px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 #111;
+    text-decoration: none;
+    color: #111;
+    transition: box-shadow 0.1s, transform 0.1s;
+  }
+  .empty-cta:hover {
+    box-shadow: 5px 5px 0 #111;
+    transform: translate(-1px,-1px);
+  }
+
+  /* IMPORT PAGE */
+  .import-wrap {
+    max-width: 760px;
+    margin: 2.5rem auto;
+    padding: 0 1.5rem;
+  }
+  .import-hero {
+    padding: 2rem;
+    margin-bottom: 2rem;
+  }
+  .import-hero h2 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+  }
+  .import-hero p {
+    color: #555;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  .dropzone {
+    border: 3px dashed #bbb;
+    border-radius: 16px;
+    padding: 3rem 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    background: #fafafa;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+  .dropzone:hover, .dropzone.dragover {
+    border-color: var(--blue);
+    background: #EEF6FF;
+  }
+  .dropzone input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+  }
+  .dropzone-icon { font-size: 3.5rem; margin-bottom: 0.75rem; }
+  .dropzone h3 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.3rem;
+    color: #333;
+    margin-bottom: 0.4rem;
+  }
+  .dropzone p { color: #888; font-size: 0.9rem; }
+
+  .import-status {
+    background: white;
+    border: 2px solid #111;
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+    display: none;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 3px 3px 0 #111;
+  }
+  .import-status.show { display: flex; }
+  .import-status.success { border-color: var(--green); background: #f0fff4; }
+  .import-status.error { border-color: var(--red); background: #fff5f5; }
+  .status-icon { font-size: 1.8rem; }
+  .status-text { flex: 1; }
+  .status-text strong { display: block; font-size: 0.95rem; color: #111; }
+  .status-text span { font-size: 0.82rem; color: #666; }
+
+  /* JSON FORMAT GUIDE */
+  .format-card {
+    margin-bottom: 1.5rem;
+  }
+  .format-header {
+    background: #111;
+    color: white;
+    padding: 0.6rem 1.2rem;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .copy-btn {
+    background: var(--yellow);
+    color: #111;
+    border: 1.5px solid #555;
+    border-radius: 6px;
+    padding: 3px 10px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+  }
+  .copy-btn:hover { background: #ffc107; }
+  pre {
+    padding: 1.2rem;
+    font-family: 'Courier New', monospace;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: #222;
+    background: #f8f8f2;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    max-height: 340px;
+  }
+  .keyword { color: #e040fb; }
+  .string { color: #4caf50; }
+  .number { color: #ff9800; }
+
+  /* SAVED DATA TABLE */
+  .saved-wrap {
+    background: white;
+    border: 2.5px solid #111;
+    border-radius: 16px;
+    box-shadow: 4px 4px 0 #111;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+  .saved-header {
+    padding: 1rem 1.25rem;
+    border-bottom: 2px solid #111;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .saved-header h3 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+  }
+  .saved-count {
+    background: var(--blue);
+    color: white;
+    border: 2px solid #111;
+    border-radius: 20px;
+    padding: 2px 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    box-shadow: 2px 2px 0 #111;
+  }
+  .saved-item {
+    padding: 0.8rem 1.25rem;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .saved-item:last-child { border-bottom: none; }
+  .saved-num {
+    min-width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1.5px solid #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .saved-eng { font-size: 0.9rem; font-weight: 700; color: #111; }
+  .saved-id { font-size: 0.8rem; color: #777; font-style: italic; }
+  .saved-parts-count {
+    margin-left: auto;
+    background: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 2px 8px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #666;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .action-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+  .btn-primary { background: var(--blue); color: white; }
+  .btn-primary:hover { background: #2f7be0; }
+  .btn-danger { background: var(--red); color: white; }
+  .btn-danger:hover { background: #e04f4f; }
+  .btn-secondary { background: #f0f0f0; color: #111; }
+  .btn-secondary:hover { background: #e0e0e0; }
+  .btn-green { background: var(--green); color: #111; }
+  .btn-green:hover { background: #57b563; }
+  .btn-purple { background: var(--purple); color: white; }
+  .btn-purple:hover { background: #6d49b6; }
+
+  /* COLORS for sentence nums */
+  .nc0 { background: #FFD93D; }
+  .nc1 { background: #6BCB77; }
+  .nc2 { background: #FF6B6B; }
+  .nc3 { background: #4D96FF; color: white; }
+  .nc4 { background: #845EC2; color: white; }
+  .nc5 { background: #FF9A3C; }
+  .nc6 { background: #FFD93D; }
+  .nc7 { background: #6BCB77; }
+  .nc8 { background: #FF6B6B; }
+  .nc9 { background: #4D96FF; color: white; }
+
+  .dot-row { display: flex; gap: 6px; margin-bottom: 1rem; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; border: 2px solid #111; }
+
+  /* CHALLENGE */
+  .challenge-hero {
+    background: white;
+    border: 2.5px solid #111;
+    border-radius: 20px;
+    box-shadow: 5px 5px 0 #111;
+    padding: 1.2rem;
+    margin-bottom: 1rem;
+  }
+  .challenge-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+  .challenge-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .stat-pill {
+    background: white;
+    border: 2px solid #111;
+    border-radius: 999px;
+    padding: 5px 12px;
+    box-shadow: 2px 2px 0 #111;
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+  .challenge-card {
+    padding: 1.2rem;
+    margin-bottom: 1rem;
+  }
+  .challenge-prompt {
+    font-size: 1rem;
+    color: #444;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+  }
+  .word-bank, .answer-slots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .word-chip, .slot {
+    border: 2px solid #111;
+    border-radius: 12px;
+    box-shadow: 2px 2px 0 #111;
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 14px;
+    font-weight: 800;
+  }
+  .word-chip {
+    background: var(--yellow);
+    cursor: grab;
+    user-select: none;
+  }
+  .word-chip.used {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+  .slot {
+    background: #fff;
+    min-width: 110px;
+    color: #888;
+  }
+  .slot.filled {
+    background: #f7fbff;
+    color: #111;
+  }
+  .challenge-msg {
+    margin-top: 0.9rem;
+    font-weight: 800;
+  }
+  .challenge-msg.good { color: #1f8a3b; }
+  .challenge-msg.bad { color: #d33; }
+  .challenge-tools {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+  .tiny-btn {
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+  }
+  .choice-grid {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    margin-top: 1rem;
+  }
+  .choice-btn {
+    background: white;
+    border: 2px solid #111;
+    border-radius: 12px;
+    padding: 12px 14px;
+    box-shadow: 2px 2px 0 #111;
+    cursor: pointer;
+    font-weight: 800;
+    text-align: center;
+  }
+  .choice-btn.correct {
+    background: #eaffea;
+    border-color: #22a44a;
+  }
+  .choice-btn.wrong {
+    background: #ffecec;
+    border-color: #e05b5b;
+  }
+  .answer-line {
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: #111;
+  }
+
+  footer {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    font-size: 0.85rem;
+    color: #999;
+    font-weight: 600;
+  }
+  footer span { color: var(--red); }
+
+  @media (max-width: 600px) {
+    .hero { flex-direction: column; gap: 1rem; }
+    .hero-text h1 { font-size: 2rem; }
+    .hero-frog { font-size: 4rem; }
+    .parts-grid { grid-template-columns: repeat(2, 1fr); }
+    .tab-btn { padding: 5px 9px; font-size: 0.75rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <span class="logo-badge">B!</span>
+    BelajarYuk
+  </div>
+  <div class="header-right">
+    <div class="tab-nav">
+      <button class="tab-btn active" onclick="switchTab('learn')">📖 Belajar</button>
+      <button class="tab-btn" onclick="switchTab('challenge')">🎯 Challenge</button>
+      <button class="tab-btn" onclick="switchTab('import')">📂 Import JSON</button>
+    </div>
+    <div class="header-tag">🇬🇧 English</div>
+  </div>
+</header>
+
+<!-- ====== LEARN PAGE ====== -->
+<div class="page active" id="page-learn">
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Buka Dunia<br><span class="hi">Seru</span> Bahasa<br><span class="world">Inggris!</span></h1>
+      <p>Belajar kalimat bahasa Inggris dengan cara asyik — klik setiap kalimat untuk melihat bagian-bagiannya, lalu balik kartunya!</p>
+      <div class="hero-badges">
+        <span class="badge y">📖 Kalimat Lengkap</span>
+        <span class="badge g">🃏 Kartu Balik</span>
+        <span class="badge b">🇮🇩 Terjemahan</span>
+        <span class="badge p">🎯 Challenge</span>
+      </div>
+    </div>
+    <div class="hero-frog">🐸</div>
+  </div>
+
+  <div class="section-wrap">
+    <div id="learn-content"></div>
+  </div>
+</div>
+
+<!-- ====== CHALLENGE PAGE ====== -->
+<div class="page" id="page-challenge">
+  <div class="section-wrap">
+    <div class="challenge-hero">
+      <div class="challenge-top">
+        <div>
+          <div class="section-title" style="margin-bottom:.4rem;">🎯 Mode Tantangan</div>
+          <div style="color:#555;font-weight:700;">Susun kata atau pilih jawaban yang benar dari kalimat JSON kamu.</div>
+        </div>
+        <div class="challenge-meta">
+          <span class="stat-pill" id="score-pill">⭐ Skor: 0</span>
+          <span class="stat-pill" id="streak-pill">🔥 Streak: 0</span>
+          <span class="stat-pill" id="q-pill">#1</span>
+        </div>
+      </div>
+      <div class="action-row" style="margin-top:0;">
+        <button class="btn btn-green tiny-btn" onclick="setChallengeMode('arrange')">🧩 Susun Kata</button>
+        <button class="btn btn-purple tiny-btn" onclick="setChallengeMode('choice')">❓ Pilih Jawaban</button>
+        <button class="btn btn-secondary tiny-btn" onclick="nextChallenge()">⏭ Soal Berikut</button>
+        <button class="btn btn-danger tiny-btn" onclick="resetChallenge()">↺ Reset Skor</button>
+      </div>
+    </div>
+    <div id="challenge-area"></div>
+  </div>
+</div>
+
+<!-- ====== IMPORT PAGE ====== -->
+<div class="page" id="page-import">
+  <div class="import-wrap">
+    <div class="import-hero">
+      <h2>📂 Import Kalimat dari JSON</h2>
+      <p>Upload file <strong>.json</strong> berisi daftar kalimat bahasa Inggris. Data akan tersimpan otomatis di browser kamu dan langsung muncul di halaman Belajar.</p>
+    </div>
+
+    <div class="dropzone" id="dropzone">
+      <input type="file" id="file-input" accept=".json" onchange="handleFileSelect(event)">
+      <div class="dropzone-icon">📄</div>
+      <h3>Seret file JSON ke sini</h3>
+      <p>atau klik untuk memilih file dari komputer kamu</p>
+    </div>
+
+    <div class="import-status" id="import-status">
+      <div class="status-icon" id="status-icon"></div>
+      <div class="status-text">
+        <strong id="status-title"></strong>
+        <span id="status-desc"></span>
+      </div>
+    </div>
+
+    <div class="format-card">
+      <div class="format-header">
+        📋 Format JSON yang Diperlukan
+        <button class="copy-btn" onclick="copyTemplate()">Salin Template</button>
+      </div>
+      <pre id="json-template"><span class="keyword">[</span>
+  <span class="keyword">{</span>
+    <span class="string">"id"</span>: <span class="number">1</span>,
+    <span class="string">"english"</span>: <span class="string">"The sun rises in the east."</span>,
+    <span class="string">"indonesian"</span>: <span class="string">"Matahari terbit di timur."</span>,
+    <span class="string">"parts"</span>: <span class="keyword">[</span>
+      <span class="keyword">{</span> <span class="string">"eng"</span>: <span class="string">"The sun"</span>, <span class="string">"id"</span>: <span class="string">"Matahari"</span> <span class="keyword">}</span>,
+      <span class="keyword">{</span> <span class="string">"eng"</span>: <span class="string">"rises"</span>, <span class="string">"id"</span>: <span class="string">"terbit"</span> <span class="keyword">}</span>,
+      <span class="keyword">{</span> <span class="string">"eng"</span>: <span class="string">"in the east"</span>, <span class="string">"id"</span>: <span class="string">"di timur"</span> <span class="keyword">}</span>
+    <span class="keyword">]</span>
+  <span class="keyword">}</span>,
+  <span class="keyword">{</span>
+    <span class="string">"id"</span>: <span class="number">2</span>,
+    <span class="string">"english"</span>: <span class="string">"She loves reading books."</span>,
+    <span class="string">"indonesian"</span>: <span class="string">"Dia suka membaca buku."</span>,
+    <span class="string">"parts"</span>: <span class="keyword">[</span>
+      <span class="keyword">{</span> <span class="string">"eng"</span>: <span class="string">"She loves"</span>, <span class="string">"id"</span>: <span class="string">"Dia suka"</span> <span class="keyword">}</span>,
+      <span class="keyword">{</span> <span class="string">"eng"</span>: <span class="string">"reading books"</span>, <span class="string">"id"</span>: <span class="string">"membaca buku"</span> <span class="keyword">}</span>
+    <span class="keyword">]</span>
+  <span class="keyword">}</span>
+<span class="keyword">]</span></pre>
+    </div>
+
+    <!-- Saved data preview -->
+    <div class="saved-wrap" id="saved-wrap">
+      <div class="saved-header">
+        <h3>💾 Data Tersimpan</h3>
+        <span class="saved-count" id="saved-count">0 kalimat</span>
+      </div>
+      <div id="saved-list"></div>
+    </div>
+
+    <div class="action-row">
+      <button class="btn btn-primary" onclick="switchTab('learn')">📖 Pergi ke Belajar</button>
+      <button class="btn btn-purple" onclick="switchTab('challenge')">🎯 Coba Challenge</button>
+      <button class="btn btn-secondary" onclick="downloadTemplate()">⬇ Unduh Template JSON</button>
+      <button class="btn btn-danger" onclick="clearData()">🗑 Hapus Semua Data</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Dibuat dengan <span>♥</span> untuk semua pejuang bahasa Inggris 🐸
+</footer>
+
+<script>
+const STORAGE_KEY = 'belajaryuk_sentences';
+const PROGRESS_KEY = 'belajaryuk_progress';
+const CHALLENGE_KEY = 'belajaryuk_challenge';
+
+const backColors = ['#4D96FF','#FF6B6B','#845EC2','#FF9A3C','#6BCB77','#4D96FF','#FF6B6B','#845EC2','#FF9A3C','#6BCB77'];
+const backTextColors = ['white','white','white','#111','#111','white','white','white','#111','#111'];
+
+let openedSet = loadProgress();
+let challengeState = { score: 0, streak: 0, mode: 'arrange', qIndex: 1, current: null };
+
+function switchTab(tab) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + tab).classList.add('active');
+
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    if (b.textContent.toLowerCase().includes(tab === 'learn' ? 'belajar' : tab === 'challenge' ? 'challenge' : 'import')) {
+      b.classList.add('active');
+    }
+  });
+
+  if (tab === 'import') refreshSavedList();
+  if (tab === 'learn') renderLearn();
+  if (tab === 'challenge') renderChallenge();
+}
+
+function loadSentences() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch(e) { return null; }
+}
+function saveSentences(data) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(PROGRESS_KEY);
+    return raw ? new Set(JSON.parse(raw)) : new Set();
+  } catch(e) { return new Set(); }
+}
+function saveProgress(set) {
+  localStorage.setItem(PROGRESS_KEY, JSON.stringify([...set]));
+}
+function loadChallenge() {
+  try {
+    const raw = localStorage.getItem(CHALLENGE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch(e) { return null; }
+}
+function saveChallenge() {
+  localStorage.setItem(CHALLENGE_KEY, JSON.stringify(challengeState));
+}
+
+function renderLearn() {
+  openedSet = loadProgress();
+  const sentences = loadSentences();
+  const container = document.getElementById('learn-content');
+  container.innerHTML = '';
+
+  if (!sentences || sentences.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <div class="big-emoji">📭</div>
+        <h2>Belum ada kalimat</h2>
+        <p>Import file JSON dulu untuk mulai belajar!</p>
+        <a class="empty-cta" onclick="switchTab('import')" href="#">📂 Import JSON Sekarang →</a>
+      </div>`;
+    return;
+  }
+
+  const progressLabel = document.createElement('div');
+  progressLabel.className = 'progress-label';
+  progressLabel.id = 'progress-label';
+  container.appendChild(progressLabel);
+
+  const progressWrap = document.createElement('div');
+  progressWrap.className = 'progress-bar-wrap';
+  progressWrap.innerHTML = '<div class="progress-bar" id="progress-bar" style="width:0%"></div>';
+  container.appendChild(progressWrap);
+
+  const secTitle = document.createElement('div');
+  secTitle.className = 'section-title';
+  secTitle.innerHTML = '📚 Kalimat Belajar Hari Ini';
+  container.appendChild(secTitle);
+
+  const dotRow = document.createElement('div');
+  dotRow.className = 'dot-row';
+  dotRow.innerHTML = ['#FFD93D','#6BCB77','#FF6B6B','#4D96FF','#845EC2'].map(c=>`<div class="dot" style="background:${c}"></div>`).join('');
+  container.appendChild(dotRow);
+
+  sentences.forEach((s, idx) => {
+    const ci = idx % 10;
+    const card = document.createElement('div');
+    card.className = 'sentence-card';
+    card.innerHTML = `
+      <div class="sentence-header" onclick="toggleParts(${s.id}, this)">
+        <div class="sentence-num nc${ci}">${s.id}</div>
+        <div>
+          <div class="sentence-text">${escHtml(s.english)}</div>
+          <div class="sentence-translation">${escHtml(s.indonesian)}</div>
+        </div>
+        <button class="toggle-btn" tabindex="-1">
+          Lihat Bagian <span class="arrow">▾</span>
+        </button>
+      </div>
+      <div class="parts-grid" id="parts-${s.id}">
+        ${(s.parts||[]).map((p, pi) => `
+          <div class="flip-wrap" id="flip-${s.id}-${pi}" onclick="flipCard(${s.id}, ${pi})">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <div class="flip-label">🇬🇧 English</div>
+                <div class="flip-eng">${escHtml(p.eng)}</div>
+                <div class="flip-tap">klik untuk balik ↩</div>
+              </div>
+              <div class="flip-back" style="background:${backColors[pi%10]}">
+                <div class="flip-label" style="color:${backTextColors[pi%10]};opacity:0.65">🇮🇩 Indonesia</div>
+                <div class="flip-id" style="color:${backTextColors[pi%10]}">${escHtml(p.id)}</div>
+                <div class="flip-tap-back">klik untuk balik ↩</div>
+              </div>
+            </div>
+          </div>`).join('')}
+      </div>`;
+    container.appendChild(card);
+  });
+
+  updateProgress(sentences.length);
+}
+
+function updateProgress(total) {
+  const pct = total ? Math.round((openedSet.size / total) * 100) : 0;
+  const bar = document.getElementById('progress-bar');
+  const lbl = document.getElementById('progress-label');
+  if (bar) bar.style.width = pct + '%';
+  if (lbl) lbl.textContent = `Progress belajar: ${openedSet.size} dari ${total} kalimat dibuka (${pct}%)`;
+}
+
+function toggleParts(id, headerEl) {
+  const sentences = loadSentences() || [];
+  const grid = document.getElementById('parts-' + id);
+  const btn = headerEl.querySelector('.toggle-btn');
+  const isOpen = grid.classList.contains('show');
+  if (!isOpen) {
+    grid.classList.add('show');
+    btn.innerHTML = 'Tutup <span class="arrow" style="display:inline-block;transform:rotate(180deg)">▾</span>';
+    if (!openedSet.has(id)) {
+      openedSet.add(id);
+      saveProgress(openedSet);
+    }
+    updateProgress(sentences.length);
+  } else {
+    grid.classList.remove('show');
+    btn.innerHTML = 'Lihat Bagian <span class="arrow">▾</span>';
+  }
+}
+
+function flipCard(sid, pidx) {
+  document.getElementById('flip-' + sid + '-' + pidx).classList.toggle('flipped');
+}
+
+/* IMPORT */
+function handleFileSelect(e) {
+  const file = e.target.files[0];
+  if (file) readJsonFile(file);
+}
+
+const dz = document.getElementById('dropzone');
+if (dz) {
+  dz.addEventListener('dragover', ev => { ev.preventDefault(); dz.classList.add('dragover'); });
+  dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+  dz.addEventListener('drop', ev => {
+    ev.preventDefault();
+    dz.classList.remove('dragover');
+    const file = ev.dataTransfer.files[0];
+    if (file) readJsonFile(file);
+  });
+}
+
+function readJsonFile(file) {
+  if (!file.name.endsWith('.json')) {
+    showStatus('error', '❌', 'Format file salah!', 'Hanya file .json yang diterima.');
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (!Array.isArray(data)) throw new Error('JSON harus berupa array []');
+      if (data.length === 0) throw new Error('Array kosong, tidak ada kalimat.');
+      const valid = data.every(s => s.english && s.indonesian && Array.isArray(s.parts));
+      if (!valid) throw new Error('Setiap item harus punya: english, indonesian, parts[]');
+      data.forEach((s, i) => { if (!s.id) s.id = i + 1; });
+      saveSentences(data);
+      showStatus('success', '✅', `Berhasil! ${data.length} kalimat tersimpan.`, `File: ${file.name} — Data siap dipakai di halaman Belajar dan Challenge!`);
+      refreshSavedList();
+      renderLearn();
+      renderChallenge();
+    } catch(err) {
+      showStatus('error', '❌', 'Gagal membaca JSON!', err.message);
+    }
+  };
+  reader.readAsText(file);
+}
+
+function showStatus(type, icon, title, desc) {
+  const el = document.getElementById('import-status');
+  el.className = 'import-status show ' + type;
+  document.getElementById('status-icon').textContent = icon;
+  document.getElementById('status-title').textContent = title;
+  document.getElementById('status-desc').textContent = desc;
+}
+
+function refreshSavedList() {
+  const sentences = loadSentences();
+  const listEl = document.getElementById('saved-list');
+  const countEl = document.getElementById('saved-count');
+
+  if (!sentences || sentences.length === 0) {
+    listEl.innerHTML = `<div style="padding:1.5rem;text-align:center;color:#aaa;font-size:0.9rem;">Belum ada data tersimpan</div>`;
+    countEl.textContent = '0 kalimat';
+    return;
+  }
+
+  countEl.textContent = sentences.length + ' kalimat';
+  listEl.innerHTML = sentences.map((s, i) => `
+    <div class="saved-item">
+      <div class="saved-num nc${i%10}">${s.id}</div>
+      <div style="flex:1">
+        <div class="saved-eng">${escHtml(s.english)}</div>
+        <div class="saved-id">${escHtml(s.indonesian)}</div>
+      </div>
+      <div class="saved-parts-count">${(s.parts||[]).length} bagian</div>
+    </div>`).join('');
+}
+
+function clearData() {
+  if (!confirm('Yakin mau hapus semua data kalimat? Progress juga akan direset.')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem(PROGRESS_KEY);
+  localStorage.removeItem(CHALLENGE_KEY);
+  openedSet = new Set();
+  challengeState = { score: 0, streak: 0, mode: 'arrange', qIndex: 1, current: null };
+  refreshSavedList();
+  showStatus('success','🗑','Data dihapus.','Semua kalimat dan progress telah dihapus.');
+  renderLearn();
+  renderChallenge();
+}
+
+function copyTemplate() {
+  const tpl = `[
+  {
+    "id": 1,
+    "english": "The sun rises in the east.",
+    "indonesian": "Matahari terbit di timur.",
+    "parts": [
+      { "eng": "The sun", "id": "Matahari" },
+      { "eng": "rises", "id": "terbit" },
+      { "eng": "in the east", "id": "di timur" }
+    ]
+  },
+  {
+    "id": 2,
+    "english": "She loves reading books.",
+    "indonesian": "Dia suka membaca buku.",
+    "parts": [
+      { "eng": "She loves", "id": "Dia suka" },
+      { "eng": "reading books", "id": "membaca buku" }
+    ]
+  }
+]`;
+  navigator.clipboard.writeText(tpl).then(() => {
+    const btn = document.querySelector('.copy-btn');
+    const orig = btn.textContent;
+    btn.textContent = '✓ Tersalin!';
+    setTimeout(() => btn.textContent = orig, 2000);
+  });
+}
+
+function downloadTemplate() {
+  const tpl = [
+    {"id":1,"english":"The sun rises in the east every morning.","indonesian":"Matahari terbit di timur setiap pagi.","parts":[{"eng":"The sun","id":"Matahari"},{"eng":"rises","id":"terbit"},{"eng":"in the east","id":"di timur"},{"eng":"every morning","id":"setiap pagi"}]},
+    {"id":2,"english":"She loves reading books in her free time.","indonesian":"Dia suka membaca buku di waktu luangnya.","parts":[{"eng":"She loves","id":"Dia suka"},{"eng":"reading books","id":"membaca buku"},{"eng":"in her free time","id":"di waktu luangnya"}]},
+    {"id":3,"english":"We went to the market to buy fresh vegetables.","indonesian":"Kami pergi ke pasar untuk membeli sayuran segar.","parts":[{"eng":"We went","id":"Kami pergi"},{"eng":"to the market","id":"ke pasar"},{"eng":"to buy","id":"untuk membeli"},{"eng":"fresh vegetables","id":"sayuran segar"}]},
+    {"id":4,"english":"The children are playing happily in the backyard.","indonesian":"Anak-anak bermain dengan gembira di halaman belakang.","parts":[{"eng":"The children","id":"Anak-anak"},{"eng":"are playing","id":"sedang bermain"},{"eng":"happily","id":"dengan gembira"},{"eng":"in the backyard","id":"di halaman belakang"}]},
+    {"id":5,"english":"He works hard to achieve his dreams.","indonesian":"Dia bekerja keras untuk meraih impiannya.","parts":[{"eng":"He works hard","id":"Dia bekerja keras"},{"eng":"to achieve","id":"untuk meraih"},{"eng":"his dreams","id":"impiannya"}]},
+    {"id":6,"english":"My mother cooks delicious food every Sunday.","indonesian":"Ibuku memasak makanan lezat setiap hari Minggu.","parts":[{"eng":"My mother","id":"Ibuku"},{"eng":"cooks","id":"memasak"},{"eng":"delicious food","id":"makanan lezat"},{"eng":"every Sunday","id":"setiap hari Minggu"}]},
+    {"id":7,"english":"The students are studying for their final exams.","indonesian":"Para siswa sedang belajar untuk ujian akhir mereka.","parts":[{"eng":"The students","id":"Para siswa"},{"eng":"are studying","id":"sedang belajar"},{"eng":"for their final exams","id":"untuk ujian akhir mereka"}]},
+    {"id":8,"english":"A beautiful rainbow appeared after the heavy rain.","indonesian":"Pelangi indah muncul setelah hujan deras.","parts":[{"eng":"A beautiful rainbow","id":"Pelangi indah"},{"eng":"appeared","id":"muncul"},{"eng":"after the heavy rain","id":"setelah hujan deras"}]},
+    {"id":9,"english":"They decided to travel around Indonesia during the holiday.","indonesian":"Mereka memutuskan untuk berkeliling Indonesia selama liburan.","parts":[{"eng":"They decided","id":"Mereka memutuskan"},{"eng":"to travel around","id":"untuk berkeliling"},{"eng":"Indonesia","id":"Indonesia"},{"eng":"during the holiday","id":"selama liburan"}]},
+    {"id":10,"english":"Learning a new language opens many doors in life.","indonesian":"Mempelajari bahasa baru membuka banyak pintu dalam kehidupan.","parts":[{"eng":"Learning a new language","id":"Mempelajari bahasa baru"},{"eng":"opens","id":"membuka"},{"eng":"many doors","id":"banyak pintu"},{"eng":"in life","id":"dalam kehidupan"}]}
+  ];
+  const blob = new Blob([JSON.stringify(tpl, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'sentences-template.json';
+  a.click();
+}
+
+function escHtml(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* CHALLENGE */
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function randomSentence() {
+  const s = loadSentences() || [];
+  return s.length ? s[Math.floor(Math.random() * s.length)] : null;
+}
+
+function setChallengeMode(mode) {
+  challengeState.mode = mode;
+  saveChallenge();
+  renderChallenge();
+}
+
+function resetChallenge() {
+  challengeState = { score: 0, streak: 0, mode: challengeState.mode || 'arrange', qIndex: 1, current: null };
+  saveChallenge();
+  renderChallenge();
+}
+
+function nextChallenge() {
+  challengeState.qIndex = (challengeState.qIndex || 1) + 1;
+  challengeState.current = null;
+  saveChallenge();
+  renderChallenge();
+}
+
+function updateChallengePills() {
+  document.getElementById('score-pill').textContent = '⭐ Skor: ' + challengeState.score;
+  document.getElementById('streak-pill').textContent = '🔥 Streak: ' + challengeState.streak;
+  document.getElementById('q-pill').textContent = '#' + challengeState.qIndex;
+}
+
+function renderChallenge() {
+  const area = document.getElementById('challenge-area');
+  const sentences = loadSentences();
+  if (!area) return;
+
+  if (!sentences || sentences.length === 0) {
+    area.innerHTML = `
+      <div class="empty-state">
+        <div class="big-emoji">🎯</div>
+        <h2>Belum ada data challenge</h2>
+        <p>Import JSON dulu, lalu coba mode tantangan.</p>
+        <a class="empty-cta" onclick="switchTab('import')" href="#">📂 Import JSON Sekarang →</a>
+      </div>`;
+    return;
+  }
+
+  if (!challengeState.current || challengeState.current.id == null) {
+    challengeState.current = randomSentence();
+    saveChallenge();
+  }
+
+  updateChallengePills();
+
+  const s = challengeState.current;
+  if (challengeState.mode === 'choice') {
+    renderChoiceChallenge(area, s);
+  } else {
+    renderArrangeChallenge(area, s);
+  }
+}
+
+function renderArrangeChallenge(area, s) {
+  const parts = (s.parts || []).map((p, idx) => ({ ...p, idx }));
+  const shuffled = shuffle(parts);
+
+  area.innerHTML = `
+    <div class="challenge-card">
+      <div class="challenge-prompt">Susun bagian kalimat ini sesuai urutan yang benar:</div>
+      <div class="answer-line">${escHtml(s.indonesian)}</div>
+
+      <div style="margin-top:1rem;">
+        <div style="font-weight:800;margin-bottom:.5rem;">Slot jawaban:</div>
+        <div class="answer-slots" id="answer-slots">
+          ${parts.map((_, i) => `<div class="slot" data-slot="${i}">Kosong</div>`).join('')}
+        </div>
+      </div>
+
+      <div style="margin-top:1rem;">
+        <div style="font-weight:800;margin-bottom:.5rem;">Kartu kata:</div>
+        <div class="word-bank" id="word-bank">
+          ${shuffled.map((p, i) => `<div class="word-chip" draggable="true" data-index="${i}" data-real="${p.idx}">${escHtml(p.eng)}</div>`).join('')}
+        </div>
+      </div>
+
+      <div class="challenge-tools">
+        <button class="btn btn-green tiny-btn" onclick="checkArrange()">✅ Cek Jawaban</button>
+        <button class="btn btn-secondary tiny-btn" onclick="renderChallenge()">↺ Acak Ulang</button>
+        <button class="btn btn-secondary tiny-btn" onclick="hintArrange()">💡 Hint</button>
+      </div>
+
+      <div id="challenge-msg" class="challenge-msg"></div>
+    </div>
+  `;
+
+  initArrangeDnD(parts, shuffled);
+}
+
+function initArrangeDnD(parts, shuffled) {
+  const chips = [...document.querySelectorAll('.word-chip')];
+  const slots = [...document.querySelectorAll('.slot')];
+
+  function placeChip(chip, slot) {
+    if (slot.dataset.value) return;
+    slot.textContent = chip.textContent;
+    slot.dataset.value = chip.dataset.index;
+    slot.dataset.real = chip.dataset.real;
+    slot.classList.add('filled');
+    chip.classList.add('used');
+    chip.style.display = 'none';
+  }
+
+  chips.forEach(ch => {
+    ch.addEventListener('dragstart', e => {
+      e.dataTransfer.setData('text/plain', ch.dataset.index);
+    });
+    ch.addEventListener('click', () => {
+      const firstEmpty = slots.find(s => !s.dataset.value);
+      if (firstEmpty && !ch.classList.contains('used')) placeChip(ch, firstEmpty);
+    });
+  });
+
+  slots.forEach(sl => {
+    sl.addEventListener('dragover', e => e.preventDefault());
+    sl.addEventListener('drop', e => {
+      e.preventDefault();
+      const idx = e.dataTransfer.getData('text/plain');
+      const chip = document.querySelector(`.word-chip[data-index="${idx}"]`);
+      if (chip) placeChip(chip, sl);
+    });
+    sl.addEventListener('click', () => {
+      if (sl.dataset.value) {
+        const chip = document.querySelector(`.word-chip[data-index="${sl.dataset.value}"]`);
+        if (chip) {
+          chip.classList.remove('used');
+          chip.style.display = '';
+          sl.textContent = 'Kosong';
+          delete sl.dataset.value;
+          delete sl.dataset.real;
+          sl.classList.remove('filled');
+        }
+      }
+    });
+  });
+
+  window.__placeChip = placeChip;
+}
+
+function hintArrange() {
+  const msg = document.getElementById('challenge-msg');
+  if (msg) {
+    msg.className = 'challenge-msg';
+    msg.textContent = 'Hint: mulai dari kata pertama kalimat.';
+  }
+}
+
+function checkArrange() {
+  const slots = [...document.querySelectorAll('.slot')];
+  const ok = slots.every((sl, i) => String(sl.dataset.real) === String(i));
+  const msg = document.getElementById('challenge-msg');
+
+  if (ok) {
+    challengeState.score += 10;
+    challengeState.streak += 1;
+    msg.className = 'challenge-msg good';
+    msg.textContent = 'Benar! Skor +10.';
+    challengeState.current = randomSentence();
+    saveChallenge();
+    updateChallengePills();
+    setTimeout(() => renderChallenge(), 900);
+  } else {
+    challengeState.streak = 0;
+    msg.className = 'challenge-msg bad';
+    msg.textContent = 'Masih belum pas. Coba urutkan lagi.';
+    saveChallenge();
+    updateChallengePills();
+  }
+}
+
+function renderChoiceChallenge(area, s) {
+  const correct = s.english;
+  const all = (loadSentences() || []).map(x => x.english).filter(Boolean);
+  const other = shuffle(all.filter(x => x !== correct)).slice(0, 3);
+  const opts = shuffle([correct, ...other]);
+
+  area.innerHTML = `
+    <div class="challenge-card">
+      <div class="challenge-prompt">Pilih kalimat English yang cocok dengan terjemahan ini:</div>
+      <div class="answer-line">${escHtml(s.indonesian)}</div>
+      <div class="choice-grid">
+        ${opts.map(o => `<button class="choice-btn" onclick='pickChoice(this, ${JSON.stringify(correct)}, ${JSON.stringify(o)})'>${escHtml(o)}</button>`).join('')}
+      </div>
+      <div id="challenge-msg" class="challenge-msg"></div>
+    </div>
+  `;
+}
+
+function pickChoice(btn, correct, picked) {
+  const msg = document.getElementById('challenge-msg');
+  const buttons = [...document.querySelectorAll('.choice-btn')];
+  buttons.forEach(b => b.disabled = true);
+
+  if (picked === correct) {
+    btn.classList.add('correct');
+    challengeState.score += 10;
+    challengeState.streak += 1;
+    msg.className = 'challenge-msg good';
+    msg.textContent = 'Benar!';
+  } else {
+    btn.classList.add('wrong');
+    challengeState.streak = 0;
+    msg.className = 'challenge-msg bad';
+    msg.textContent = 'Salah. Jawaban yang benar: ' + correct;
+    buttons.find(b => b.textContent === correct)?.classList.add('correct');
+  }
+
+  saveChallenge();
+  updateChallengePills();
+  setTimeout(() => nextChallenge(), 1100);
+}
+
+/* INIT */
+const savedChallenge = loadChallenge();
+if (savedChallenge) {
+  challengeState = { ...challengeState, ...savedChallenge };
+}
+
+renderLearn();
+refreshSavedList();
+renderChallenge();
+saveChallenge();
+</script>
+</body>
+</html>

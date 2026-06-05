@@ -1,0 +1,191 @@
+[
+  {
+    "id": 1,
+    "english": "The Void Storm deeply enough.",
+    "indonesian": "Badai Void cukup dalam.",
+    "parts": [
+      { "eng": "The Void Storm", "id": "Badai Void" },
+      { "eng": "deeply enough", "id": "cukup dalam" }
+    ]
+  },
+  {
+    "id": 2,
+    "english": "Especially in the depths with high Voidmatter concentration.",
+    "indonesian": "Terutama di kedalaman dengan konsentrasi Voidmatter yang tinggi.",
+    "parts": [
+      { "eng": "Especially in the depths", "id": "Terutama di kedalaman" },
+      { "eng": "with high Voidmatter concentration", "id": "dengan konsentrasi Voidmatter yang tinggi" }
+    ]
+  },
+  {
+    "id": 3,
+    "english": "No probe survives the journey, so research is stuck.",
+    "indonesian": "Tidak ada probe yang selamat dari perjalanan tersebut, jadi penelitian terhenti.",
+    "parts": [
+      { "eng": "No probe survives the journey", "id": "Tidak ada probe yang selamat dari perjalanan" },
+      { "eng": "so research is stuck", "id": "jadi penelitian terhenti" }
+    ]
+  },
+  {
+    "id": 4,
+    "english": "I can't shake the feeling that...",
+    "indonesian": "Aku tidak bisa menghilangkan perasaan bahwa...",
+    "parts": [
+      { "eng": "I can't shake the feeling", "id": "Aku tidak bisa menghilangkan perasaan" },
+      { "eng": "that...", "id": "bahwa..." }
+    ]
+  },
+  {
+    "id": 5,
+    "english": "When I was a child, my parents were lost to a Void Storm.",
+    "indonesian": "Ketika aku masih kecil, orang tuaku hilang karena Badai Void.",
+    "parts": [
+      { "eng": "When I was a child", "id": "Ketika aku masih kecil" },
+      { "eng": "my parents were lost", "id": "orang tuaku hilang" },
+      { "eng": "to a Void Storm", "id": "karena Badai Void" }
+    ]
+  },
+  {
+    "id": 6,
+    "english": "Soon after, I even forgot what they looked like.",
+    "indonesian": "Tak lama setelah itu, aku bahkan lupa seperti apa wajah mereka.",
+    "parts": [
+      { "eng": "Soon after", "id": "Tak lama setelah itu" },
+      { "eng": "I even forgot", "id": "aku bahkan lupa" },
+      { "eng": "what they looked like", "id": "seperti apa wajah mereka" }
+    ]
+  },
+  {
+    "id": 7,
+    "english": "So you see? Death hasn't been all bad!",
+    "indonesian": "Jadi kau lihat? Kematian ternyata tidak sepenuhnya buruk!",
+    "parts": [
+      { "eng": "So you see?", "id": "Jadi kau lihat?" },
+      { "eng": "Death hasn't been all bad!", "id": "Kematian ternyata tidak sepenuhnya buruk!" }
+    ]
+  },
+  {
+    "id": 8,
+    "english": "Once I became a digital ghost, Voidmatter couldn't affect me anymore.",
+    "indonesian": "Begitu aku menjadi hantu digital, Voidmatter tidak lagi bisa memengaruhiku.",
+    "parts": [
+      { "eng": "Once I became a digital ghost", "id": "Begitu aku menjadi hantu digital" },
+      { "eng": "Voidmatter couldn't affect me anymore", "id": "Voidmatter tidak lagi bisa memengaruhiku" }
+    ]
+  },
+  {
+    "id": 9,
+    "english": "Even if the whole world forgets my friends and colleagues, I still get to remember every single one of them.",
+    "indonesian": "Meskipun seluruh dunia melupakan teman dan rekan kerjaku, aku masih bisa mengingat setiap satu dari mereka.",
+    "parts": [
+      { "eng": "Even if the whole world forgets", "id": "Meskipun seluruh dunia melupakan" },
+      { "eng": "my friends and colleagues", "id": "teman dan rekan kerjaku" },
+      { "eng": "I still get to remember every single one of them", "id": "aku masih bisa mengingat setiap satu dari mereka" }
+    ]
+  },
+  {
+    "id": 10,
+    "english": "You don't always have to smile through everything.",
+    "indonesian": "Kamu tidak harus selalu tersenyum menghadapi segalanya.",
+    "parts": [
+      { "eng": "You don't always have to", "id": "Kamu tidak harus selalu" },
+      { "eng": "smile through everything", "id": "tersenyum menghadapi segalanya" }
+    ]
+  },
+  {
+    "id": 11,
+    "english": "I'm happy. Really. It's the way I chose to live.",
+    "indonesian": "Aku bahagia. Benar-benar. Ini adalah cara aku memilih untuk hidup.",
+    "parts": [
+      { "eng": "I'm happy", "id": "Aku bahagia" },
+      { "eng": "Really", "id": "Benar-benar" },
+      { "eng": "It's the way I chose to live", "id": "Ini adalah cara aku memilih untuk hidup" }
+    ]
+  },
+  {
+    "id": 12,
+    "english": "You're too serious, always overthinking, hence the long face.",
+    "indonesian": "Kamu terlalu serius, selalu terlalu banyak berpikir, makanya wajahmu murung.",
+    "parts": [
+      { "eng": "You're too serious", "id": "Kamu terlalu serius" },
+      { "eng": "always overthinking", "id": "selalu terlalu banyak berpikir" },
+      { "eng": "hence the long face", "id": "makanya wajahmu murung" }
+    ]
+  },
+  {
+    "id": 13,
+    "english": "Its true form is like... a black hole.",
+    "indonesian": "Bentuk aslinya seperti... lubang hitam.",
+    "parts": [
+      { "eng": "Its true form", "id": "Bentuk aslinya" },
+      { "eng": "is like... a black hole", "id": "seperti... lubang hitam" }
+    ]
+  },
+  {
+    "id": 14,
+    "english": "And that theory is correct. I verified it myself.",
+    "indonesian": "Dan teori itu benar. Aku memverifikasinya sendiri.",
+    "parts": [
+      { "eng": "And that theory is correct", "id": "Dan teori itu benar" },
+      { "eng": "I verified it myself", "id": "Aku memverifikasinya sendiri" }
+    ]
+  },
+  {
+    "id": 15,
+    "english": "So far, I'm the only one who's reached it.",
+    "indonesian": "Sejauh ini, aku satu-satunya yang berhasil mencapainya.",
+    "parts": [
+      { "eng": "So far", "id": "Sejauh ini" },
+      { "eng": "I'm the only one who's reached it", "id": "aku satu-satunya yang berhasil mencapainya" }
+    ]
+  },
+  {
+    "id": 16,
+    "english": "You went inside the Threnodian itself?",
+    "indonesian": "Kamu masuk ke dalam Threnodian itu sendiri?",
+    "parts": [
+      { "eng": "You went inside", "id": "Kamu masuk ke dalam" },
+      { "eng": "the Threnodian itself?", "id": "Threnodian itu sendiri?" }
+    ]
+  },
+  {
+    "id": 17,
+    "english": "Think of a severe Void Storm as a manifestation and portal into Voidspace itself.",
+    "indonesian": "Anggap saja Badai Void yang parah sebagai manifestasi dan pintu gerbang menuju Voidspace itu sendiri.",
+    "parts": [
+      { "eng": "Think of a severe Void Storm", "id": "Anggap saja Badai Void yang parah" },
+      { "eng": "as a manifestation and portal", "id": "sebagai manifestasi dan pintu gerbang" },
+      { "eng": "into Voidspace itself", "id": "menuju Voidspace itu sendiri" }
+    ]
+  },
+  {
+    "id": 18,
+    "english": "Inside, time and space aren't linear. Everything is warped.",
+    "indonesian": "Di dalamnya, waktu dan ruang tidak linear. Semuanya terdistorsi.",
+    "parts": [
+      { "eng": "Inside", "id": "Di dalamnya" },
+      { "eng": "time and space aren't linear", "id": "waktu dan ruang tidak linear" },
+      { "eng": "Everything is warped", "id": "Semuanya terdistorsi" }
+    ]
+  },
+  {
+    "id": 19,
+    "english": "Things the Threnodian devoured from different eras can be sitting right next to each other.",
+    "indonesian": "Benda-benda yang ditelan Threnodian dari era yang berbeda bisa berada tepat di sebelah satu sama lain.",
+    "parts": [
+      { "eng": "Things the Threnodian devoured", "id": "Benda-benda yang ditelan Threnodian" },
+      { "eng": "from different eras", "id": "dari era yang berbeda" },
+      { "eng": "can be sitting right next to each other", "id": "bisa berada tepat di sebelah satu sama lain" }
+    ]
+  },
+  {
+    "id": 20,
+    "english": "Wandering through the Voidspace, I saw the proof... a graveyard of civilizations it's already ended.",
+    "indonesian": "Sambil berkelana di Voidspace, aku melihat buktinya... sebuah pemakaman peradaban-peradaban yang sudah diakhiri olehnya.",
+    "parts": [
+      { "eng": "Wandering through the Voidspace", "id": "Sambil berkelana di Voidspace" },
+      { "eng": "I saw the proof", "id": "aku melihat buktinya" },
+      { "eng": "a graveyard of civilizations it's already ended", "id": "sebuah pemakaman peradaban-peradaban yang sudah diakhiri olehnya" }
+    ]
+  }
+]

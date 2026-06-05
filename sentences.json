@@ -1,0 +1,108 @@
+[
+  {
+    "id": 1,
+    "english": "The sun rises in the east every morning.",
+    "indonesian": "Matahari terbit di timur setiap pagi.",
+    "parts": [
+      { "eng": "The sun", "id": "Matahari" },
+      { "eng": "rises", "id": "terbit" },
+      { "eng": "in the east", "id": "di timur" },
+      { "eng": "every morning", "id": "setiap pagi" }
+    ]
+  },
+  {
+    "id": 2,
+    "english": "She loves reading books in her free time.",
+    "indonesian": "Dia suka membaca buku di waktu luangnya.",
+    "parts": [
+      { "eng": "She loves", "id": "Dia suka" },
+      { "eng": "reading books", "id": "membaca buku" },
+      { "eng": "in her free time", "id": "di waktu luangnya" }
+    ]
+  },
+  {
+    "id": 3,
+    "english": "We went to the market to buy fresh vegetables.",
+    "indonesian": "Kami pergi ke pasar untuk membeli sayuran segar.",
+    "parts": [
+      { "eng": "We went", "id": "Kami pergi" },
+      { "eng": "to the market", "id": "ke pasar" },
+      { "eng": "to buy", "id": "untuk membeli" },
+      { "eng": "fresh vegetables", "id": "sayuran segar" }
+    ]
+  },
+  {
+    "id": 4,
+    "english": "The children are playing happily in the backyard.",
+    "indonesian": "Anak-anak bermain dengan gembira di halaman belakang.",
+    "parts": [
+      { "eng": "The children", "id": "Anak-anak" },
+      { "eng": "are playing", "id": "sedang bermain" },
+      { "eng": "happily", "id": "dengan gembira" },
+      { "eng": "in the backyard", "id": "di halaman belakang" }
+    ]
+  },
+  {
+    "id": 5,
+    "english": "He works hard to achieve his dreams.",
+    "indonesian": "Dia bekerja keras untuk meraih impiannya.",
+    "parts": [
+      { "eng": "He works hard", "id": "Dia bekerja keras" },
+      { "eng": "to achieve", "id": "untuk meraih" },
+      { "eng": "his dreams", "id": "impiannya" }
+    ]
+  },
+  {
+    "id": 6,
+    "english": "My mother cooks delicious food every Sunday.",
+    "indonesian": "Ibuku memasak makanan lezat setiap hari Minggu.",
+    "parts": [
+      { "eng": "My mother", "id": "Ibuku" },
+      { "eng": "cooks", "id": "memasak" },
+      { "eng": "delicious food", "id": "makanan lezat" },
+      { "eng": "every Sunday", "id": "setiap hari Minggu" }
+    ]
+  },
+  {
+    "id": 7,
+    "english": "The students are studying for their final exams.",
+    "indonesian": "Para siswa sedang belajar untuk ujian akhir mereka.",
+    "parts": [
+      { "eng": "The students", "id": "Para siswa" },
+      { "eng": "are studying", "id": "sedang belajar" },
+      { "eng": "for their final exams", "id": "untuk ujian akhir mereka" }
+    ]
+  },
+  {
+    "id": 8,
+    "english": "A beautiful rainbow appeared after the heavy rain.",
+    "indonesian": "Pelangi indah muncul setelah hujan deras.",
+    "parts": [
+      { "eng": "A beautiful rainbow", "id": "Pelangi indah" },
+      { "eng": "appeared", "id": "muncul" },
+      { "eng": "after the heavy rain", "id": "setelah hujan deras" }
+    ]
+  },
+  {
+    "id": 9,
+    "english": "They decided to travel around Indonesia during the holiday.",
+    "indonesian": "Mereka memutuskan untuk berkeliling Indonesia selama liburan.",
+    "parts": [
+      { "eng": "They decided", "id": "Mereka memutuskan" },
+      { "eng": "to travel around", "id": "untuk berkeliling" },
+      { "eng": "Indonesia", "id": "Indonesia" },
+      { "eng": "during the holiday", "id": "selama liburan" }
+    ]
+  },
+  {
+    "id": 10,
+    "english": "Learning a new language opens many doors in life.",
+    "indonesian": "Mempelajari bahasa baru membuka banyak pintu dalam kehidupan.",
+    "parts": [
+      { "eng": "Learning a new language", "id": "Mempelajari bahasa baru" },
+      { "eng": "opens", "id": "membuka" },
+      { "eng": "many doors", "id": "banyak pintu" },
+      { "eng": "in life", "id": "dalam kehidupan" }
+    ]
+  }
+]
